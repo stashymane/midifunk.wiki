@@ -50,8 +50,11 @@ Instead of working low-level with bytes, Midifunk transforms all MIDI data to ob
 > To see all objects and their properties, check [the MidiEvent class][2].
 
 ```kotlin
-if (event is NoteData) //kotlin smart-casts the inner block, therefore we can straight away use NoteData properties
+if (event is NoteData) { //kotlin smart-casts the inner block, therefore we can straight away use NoteData properties
     println("Note event received: Note is ${event.note}, velocity is ${event.velocity}")
+    event.channel = 0 //as notes have channels, NoteData also implements ChannelData
+    //doOtherStuff()
+}
 ```
 
 [1]: https://github.com/ReactiveX/RxJava/wiki/How-To-Use-RxJava
