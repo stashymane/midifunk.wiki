@@ -1,18 +1,27 @@
+
+## NOTE: this documentation is slightly outdated
+### Check the readme for up-to-date examples
+
 ## Adding the dependency ![Version tag](https://img.shields.io/github/v/release/stashymane/midifunk?label=version&sort=semver&style=flat-square)
 Releases are available on Maven Central.
 
-### build.gradle.kts
-```kotlin
-implementation("dev.stashy.midifunk:midifunk:x.x.x")
+### Version catalog
+```toml
+[versions]
+midifunk = "[version]"
+
+[libraries]
+midifunk-events = { module = "dev.stashy.midifunk:events", version.ref = "midifunk" }
+midifunk-devices = { module = "dev.stashy.midifunk:devices", version.ref = "midifunk" }
 ```
 
-### build.gradle
-```groovy
-implementation 'dev.stashy.midifunk:midifunk:x.x.x'
+### build.gradle.kts
+```kotlin
+implementation("dev.stashy.midifunk:events:x.x.x")
 ```
 
 ## Getting MIDI devices
-To list all devices, the Midifunk object has a `descriptors` property which, as the base Java MIDI API, contains a collection of objects with properties describing the devices currently attached.
+To list all devices, the Midifunk object has a `list()` function, which, as the base Java MIDI API, contains a collection of objects with properties describing the devices currently attached.
 An extension to the descriptors collection that Midifunk also adds is filtering between input and output devices, which both are their own properties.
 To get a device from one of these descriptors with Midifunk, you only need to use the `device` property of the descriptor.
 
